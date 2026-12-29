@@ -5,21 +5,23 @@ import { ShopProvider } from './context/ShopContext'
 import { SiteLayout } from './components/layout/SiteLayout'
 import { Toast } from './components/common/Primitives'
 import {
-  AboutPage, CartPage, CheckoutPage, ConfirmationPage, ContactPage, GalleryPage,
-  HomePage, MenuPage, OffersPage, OrdersPage, ProductPage, ReservationPage,
+  AboutPage, BulkOrderPage, CartPage, CheckoutPage, ConfirmationPage, ContactPage, GalleryPage,
+  MenuPage, OffersPage, OrdersPage, ProductPage, ReservationPage,
 } from './pages/customer/CustomerPages'
+import { HomePage } from './pages/customer/HomePage'
 import {
   AdminDashboard, AdminLayout, CategoryManagement, OfferManagement, OrderManagement,
   ProductManagement, ReservationManagement, ReviewManagement, SettingsManagement,
 } from './pages/admin/AdminPages'
 
 const titles = {
-  '/': 'Brew & Bean | Every Cup Tells a Story',
+  '/': 'Coffee Makes Everything Better | Brew & Bean',
   '/about': 'Our Story | Brew & Bean',
   '/menu': 'Coffee & More | Brew & Bean',
   '/offers': 'Offers | Brew & Bean',
   '/gallery': 'Our Cafe | Brew & Bean',
   '/contact': 'Visit Us | Brew & Bean',
+  '/bulk-order': 'Bulk Snack Orders | Brew & Bean',
   '/reserve': 'Reserve a Table | Brew & Bean',
   '/cart': 'Your Bag | Brew & Bean',
   '/checkout': 'Checkout | Brew & Bean',
@@ -37,8 +39,14 @@ function AppRoutes({ notify, toast, clearToast }) {
   useEffect(() => {
     const path = location.pathname
     document.title = titles[path] || (path.startsWith('/product/') ? 'A Good Cup | Brew & Bean' : 'Brew & Bean')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [location.pathname])
+    const scrollToPage = () => {
+      const target = location.hash && document.getElementById(location.hash.slice(1))
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+      else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+    }
+    const timer = window.setTimeout(scrollToPage, location.hash ? 240 : 0)
+    return () => window.clearTimeout(timer)
+  }, [location.pathname, location.hash, reduceMotion])
   return <>
     <AnimatePresence mode="wait">
       <motion.div key={location.pathname} initial={reduceMotion ? false : { opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .2 }}>
@@ -56,6 +64,7 @@ function AppRoutes({ notify, toast, clearToast }) {
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/bulk-order" element={<BulkOrderPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="/admin" element={<AdminLayout notify={notify} />}>

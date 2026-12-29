@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, ArrowUpRight, Minus, Plus, X } from 'lucide-react'
+import { ArrowRight, Minus, Plus, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { photoUrl } from '../../data/seed'
 import { formatCurrency } from '../../utils/currency'
@@ -48,23 +48,26 @@ export function ProductImage({ image, alt, className = '' }) {
 
 export function ProductCard({ product, onAdd }) {
   const reduced = useReducedMotion()
-  return <motion.article whileHover={reduced ? undefined : { y: -5 }}
-    className="group overflow-hidden rounded-[1.75rem] border border-coffee/8 bg-white shadow-[0_20px_55px_-36px_rgba(23,36,31,.45)] transition-shadow duration-300 hover:shadow-[0_24px_60px_-34px_rgba(23,36,31,.5)]">
+  return <motion.article whileHover={reduced ? undefined : { y: -4 }}
+    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-coffee/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-soft sm:rounded-[1.5rem]">
     <Link to={`/product/${product.id}`} className="relative block aspect-[4/3] overflow-hidden bg-beige" aria-label={`View ${product.name}`}>
-      <ProductImage image={product.image} alt={product.name} className="transition duration-700 group-hover:scale-105" />
-      {product.featured && <span className="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1 text-[10px] font-semibold tracking-widest text-coffee uppercase">Bestseller</span>}
+      <ProductImage image={product.image} alt={product.name} className="transition duration-500 group-hover:scale-105" />
+      {product.featured && <span className="absolute left-2.5 top-2.5 rounded-full bg-cream/95 px-2.5 py-0.5 text-[9px] font-extrabold tracking-[0.14em] text-coffee uppercase shadow-sm">Bestseller</span>}
     </Link>
-    <div className="p-5">
-      <div className="mb-2 flex items-start justify-between gap-3">
-        <div><p className="text-[10px] font-semibold tracking-[0.18em] text-caramel uppercase">{product.category}</p>
-          <Link to={`/product/${product.id}`} className="mt-1 block font-display text-2xl text-espresso hover:text-caramel">{product.name}</Link></div>
-        <span className="pt-1 text-sm font-semibold text-espresso">{formatCurrency(product.price)}</span>
-      </div>
-      <p className="min-h-10 text-sm leading-5 text-coffee/65">{product.description}</p>
-      <Link to={`/product/${product.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-coffee/70 hover:text-caramel">View details <ArrowUpRight size={13} /></Link>
-      <div className="mt-4 flex items-center justify-between">
-        <span className="text-xs text-coffee/60">★ {product.rating} <span className="ml-1">· loved locally</span></span>
-        <button disabled={!product.available} onClick={() => onAdd(product)} className="flex h-10 w-10 items-center justify-center rounded-full bg-beige text-espresso transition hover:bg-caramel disabled:opacity-40" aria-label={`Add ${product.name} to cart`}><Plus size={18} /></button>
+    <div className="flex flex-1 flex-col p-3 sm:p-4">
+      <p className="text-[9px] font-extrabold tracking-[0.16em] text-caramel uppercase">{product.category}</p>
+      <Link to={`/product/${product.id}`} className="mt-1 line-clamp-1 text-sm font-extrabold text-espresso transition-colors hover:text-caramel sm:text-base">{product.name}</Link>
+      <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-coffee/65 sm:text-xs">{product.description}</p>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+        <div>
+          <span className="text-xs font-extrabold text-espresso sm:text-sm">{formatCurrency(product.price)}</span>
+          <span className="ml-1.5 hidden text-[11px] text-coffee/55 sm:inline">★ {product.rating}</span>
+        </div>
+        <button type="button" disabled={!product.available} onClick={() => onAdd(product)}
+          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-espresso px-2.5 text-[11px] font-bold text-cream transition-colors hover:bg-caramel disabled:opacity-40 sm:h-9 sm:px-3.5 sm:text-xs"
+          aria-label={`Add ${product.name} to cart`}>
+          Add <Plus size={13} />
+        </button>
       </div>
     </div>
   </motion.article>

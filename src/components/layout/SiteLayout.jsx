@@ -1,65 +1,206 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Camera, Coffee, Menu, ShoppingBag, X } from 'lucide-react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { ArrowRight, Camera, Coffee, House, Images, MapPin, ShoppingBag, Utensils } from 'lucide-react'
 import { useShop } from '../../context/useShop'
 import { Button } from '../common/Primitives'
 import { CartDrawer } from '../cart/CartDrawer'
+import { CoffeeFlowBackground } from '../common/CoffeeFlow'
+import { FlyingSnacksBackground } from '../common/FlyingSnacksBackground'
 import { FREE_DELIVERY_THRESHOLD, formatCurrency } from '../../utils/currency'
 
-const links = [['Home', '/'], ['Our Story', '/about'], ['Menu', '/menu'], ['Offers', '/offers'], ['Visit Us', '/contact']]
-const desktopLinks = [...links, ['Reserve', '/reserve'], ['Gallery', '/gallery']]
+const desktopLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Menu', to: '/menu' },
+  { label: 'Cafe', to: '/gallery' },
+  { label: 'Bulk order', to: '/bulk-order' },
+  { label: 'Contact', to: '/contact' },
+]
+
+const mobileBottomLinks = [
+  { label: 'Home', to: '/', Icon: House },
+  { label: 'Menu', to: '/menu', Icon: Coffee },
+  { label: 'Bulk order', to: '/bulk-order', Icon: Utensils },
+  { label: 'Gallery', to: '/gallery', Icon: Images },
+  { label: 'Contact', to: '/contact', Icon: MapPin },
+]
+
 const currentYear = new Date().getFullYear()
+
+function isCurrentLink(to, location) {
+  if (to.includes('#')) return location.pathname === '/' && location.hash === to.slice(1)
+  return location.pathname === to && !(to === '/' && location.hash)
+}
 
 export function SiteLayout({ notify }) {
   const { totalItems, settings } = useShop()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  const isHome = location.pathname === '/'
   const [cartOpen, setCartOpen] = useState(false)
-  const reduceMotion = useReducedMotion()
-  return <div className="min-h-screen bg-cream text-coffee">
-    <div className="bg-espresso px-4 py-2 text-center text-[10px] tracking-[0.16em] text-cream sm:text-xs">A LITTLE JOY, DELIVERED — FREE LOCAL DELIVERY ON ORDERS OVER {formatCurrency(FREE_DELIVERY_THRESHOLD, 0)}</div>
-    <header className="sticky top-0 z-40 border-b border-coffee/8 bg-cream/90 shadow-[0_8px_32px_-28px_rgba(23,36,31,.5)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between gap-3 px-5 max-[360px]:gap-2 max-[360px]:px-3 sm:px-8">
-        <Link to="/" className="flex shrink-0 items-center gap-3 max-[360px]:gap-2" aria-label={`${settings.shopName} home`}>
-          <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-espresso text-caramel max-[360px]:h-8 max-[360px]:w-8"><Coffee size={20} />{settings.logo && <img src={settings.logo} alt="" onError={(event) => { event.currentTarget.hidden = true }} className="absolute inset-0 h-full w-full object-cover" />}</span>
-          <span className="whitespace-nowrap leading-none"><span className="block font-display text-xl font-semibold text-espresso max-[360px]:text-base sm:text-2xl">{settings.shopName}</span><span className="mt-1 block text-[8px] tracking-[0.18em] text-coffee/55 uppercase max-[360px]:hidden sm:tracking-[0.27em]">Coffee · slowly made</span></span>
-        </Link>
-        <nav className="hidden items-center gap-1 rounded-2xl border border-coffee/8 bg-white/75 p-1.5 shadow-soft lg:flex" aria-label="Main navigation">
-          {desktopLinks.map(([label, to]) => <NavLink key={label} to={to} end={to === '/'} className="group relative isolate rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors duration-300 hover:bg-beige/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel">
-            {({ isActive }) => <>
-              <span className={`relative z-10 transition-colors duration-300 ${isActive ? 'text-cream' : 'text-coffee/75 group-hover:text-espresso'}`}>{label}</span>
-              {isActive && <motion.span layoutId="store-nav-highlight" className="absolute inset-0 -z-0 rounded-xl bg-espresso" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
-            </>}
-          </NavLink>)}
-        </nav>
-        <div className="flex items-center gap-2 max-[360px]:gap-1">
-          <button type="button" onClick={() => setCartOpen(true)} className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-coffee/10 bg-white/70 text-espresso shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-caramel/40 hover:bg-white hover:shadow-md max-[360px]:h-10 max-[360px]:w-10" aria-label={`Shopping cart, ${totalItems} items`} aria-expanded={cartOpen} aria-controls="cart-drawer">
-            <ShoppingBag size={19} />{totalItems > 0 && <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-bold text-espresso">{totalItems}</span>}
-          </button>
-          <span className="hidden sm:block"><Button to="/menu" className="min-h-10 px-5 py-2 text-xs">Order coffee</Button></span>
-          <button className="flex h-11 w-11 items-center justify-center rounded-xl border border-coffee/10 bg-white/70 text-espresso shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md max-[360px]:h-10 max-[360px]:w-10 lg:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
-        </div>
-      </div>
-      <AnimatePresence>
-        {menuOpen && <motion.nav initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={reduceMotion ? undefined : { height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .2 }} className="overflow-hidden border-t border-coffee/10 bg-cream lg:hidden" aria-label="Mobile navigation">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-5 py-4 sm:px-8">
-            {[...desktopLinks, ['Order history', '/orders'], ['Demo admin', '/admin']].map(([label, to]) =>
-              <NavLink key={label} to={to} end={to === '/'} onClick={() => setMenuOpen(false)} className={({ isActive }) => `rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-300 ${isActive ? 'border-espresso bg-espresso text-cream shadow-sm' : 'border-coffee/8 bg-white/70 text-coffee hover:border-caramel/35 hover:bg-white hover:text-espresso'}`}>{label}</NavLink>,
-            )}
+
+  return (
+    <div className="relative isolate min-h-screen bg-cream text-coffee">
+      <FlyingSnacksBackground />
+      {!isHome && <CoffeeFlowBackground />}
+      <div className="relative">
+        {!isHome && (
+          <div className="bg-espresso px-4 py-2 text-center text-[9px] font-bold tracking-[0.12em] text-cream sm:text-[10px]">
+            FREE LOCAL DELIVERY ON ORDERS OVER {formatCurrency(FREE_DELIVERY_THRESHOLD, 0)}
           </div>
-        </motion.nav>}
-      </AnimatePresence>
-    </header>
-    <main><Outlet context={{ notify }} /></main>
-    <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
-    <footer className="mt-20 bg-espresso text-cream">
-      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div><Link to="/" className="font-display text-3xl">{settings.shopName}</Link><p className="mt-4 max-w-xs text-sm leading-6 text-cream/60">Good coffee asks you to pause. We make space for the little moments, one thoughtful cup at a time.</p><a href={settings.instagram} className="mt-5 inline-flex items-center gap-2 text-sm text-caramel hover:text-cream" target="_blank" rel="noreferrer"><Camera size={16} /> Follow our mornings</a></div>
-        <div><p className="mb-4 text-xs tracking-[0.18em] text-caramel uppercase">Explore</p><div className="flex flex-col gap-3 text-sm text-cream/65">{[['Our story', '/about'], ['The menu', '/menu'], ['Offers', '/offers'], ['Our gallery', '/gallery']].map(([text, to]) => <Link key={to} to={to} className="hover:text-cream">{text}</Link>)}</div></div>
-        <div><p className="mb-4 text-xs tracking-[0.18em] text-caramel uppercase">Come by</p><p className="text-sm leading-6 text-cream/65">{settings.address}<br />{settings.hours}</p><a className="mt-3 inline-block text-sm text-caramel hover:text-cream" href="https://maps.google.com/?q=28+Willow+Street+Brooklyn+NY" target="_blank" rel="noreferrer">Get directions ↗</a></div>
-        <div><p className="mb-4 text-xs tracking-[0.18em] text-caramel uppercase">Say hello</p><a href={`tel:${settings.phone}`} className="block text-sm text-cream/65 hover:text-cream">{settings.phone}</a><a href={`mailto:${settings.email}`} className="mt-2 block text-sm text-cream/65 hover:text-cream">{settings.email}</a><Link to="/contact" className="mt-4 inline-block text-sm text-caramel hover:text-cream">Contact us →</Link></div>
+        )}
+
+        <header className="sticky top-0 z-40 border-b border-coffee/10 bg-cream shadow-[0_8px_30px_-24px_rgba(59,33,24,.45)]">
+          <div className="mx-auto flex h-[68px] max-w-[84rem] items-center justify-between gap-2 px-3 sm:h-[84px] sm:px-8">
+            <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label={`${settings.shopName} home`}>
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-espresso text-caramel shadow-sm sm:h-10 sm:w-10">
+                <Coffee size={18} />
+                {settings.logo && (
+                  <img
+                    src={settings.logo}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.hidden = true
+                    }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+              </span>
+              <span className="min-w-0 leading-none">
+                <span className="block truncate text-base font-extrabold tracking-tight text-espresso sm:text-xl">
+                  {settings.shopName}
+                </span>
+                <span className="mt-1 hidden text-[9px] font-semibold tracking-[0.2em] text-coffee/55 uppercase sm:block">
+                  Coffee · snacks · company
+                </span>
+              </span>
+            </Link>
+
+            <nav className="hidden items-center gap-0.5 rounded-full border border-coffee/10 bg-white/80 p-1.5 shadow-sm lg:flex" aria-label="Main navigation">
+              {desktopLinks.map(({ label, to }) => (
+                <Link
+                  key={label}
+                  to={to}
+                  aria-current={isCurrentLink(to, location) ? 'page' : undefined}
+                  className={`rounded-full px-3.5 py-2.5 text-xs font-bold transition-all duration-200 ${
+                    isCurrentLink(to, location) ? 'bg-espresso text-cream shadow-sm' : 'text-coffee/70 hover:bg-beige hover:text-espresso'
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-coffee/10 bg-white text-espresso shadow-sm transition-all hover:-translate-y-0.5 hover:border-caramel/50 hover:shadow-md sm:h-11 sm:w-11"
+                aria-label={`Shopping cart, ${totalItems} items`}
+                aria-expanded={cartOpen}
+                aria-controls="cart-drawer"
+              >
+                <ShoppingBag size={18} />
+                {totalItems > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-caramel px-1 text-[10px] font-bold text-white">
+                    {totalItems}
+                  </span>
+                )}
+              </button>
+              <Button to="/bulk-order" className="min-h-9 rounded-xl px-3 py-1.5 text-xs whitespace-nowrap sm:min-h-11 sm:px-4 sm:py-2">
+                Bulk order <ArrowRight size={14} />
+              </Button>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <Outlet context={{ notify }} />
+        </main>
+
+        <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+
+        <footer className={`${isHome ? 'mt-0' : 'mt-6'} relative z-30 bg-espresso pb-20 text-cream lg:pb-0`}>
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <Link to="/" className="text-xl font-extrabold tracking-tight">{settings.shopName}</Link>
+              <p className="mt-3 max-w-sm text-sm leading-6 text-cream/65">
+                Thoughtful coffee, freshly made snacks, and a welcoming table in the neighborhood.
+              </p>
+              <div className="mt-4 flex gap-2">
+                <a
+                  href={settings.instagram}
+                  aria-label="Follow Brew & Bean on Instagram"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-espresso transition-colors hover:bg-caramel hover:text-white"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Camera size={16} />
+                </a>
+                <a
+                  href={settings.facebook}
+                  aria-label="Follow Brew & Bean on Facebook"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-espresso transition-colors hover:bg-caramel hover:text-white"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span aria-hidden="true" className="text-sm font-extrabold">f</span>
+                </a>
+              </div>
+            </div>
+            <div>
+              <p className="mb-4 text-[10px] font-bold tracking-[0.18em] text-caramel uppercase">Explore</p>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-3 text-sm text-cream/70">
+                {[
+                  ['Menu', '/menu'],
+                  ['Our story', '/about'],
+                  ['Offers', '/offers'],
+                  ['Bulk order', '/bulk-order'],
+                  ['Cafe gallery', '/gallery'],
+                  ['Contact', '/contact'],
+                ].map(([text, to]) => (
+                  <Link key={to} to={to} className="hover:text-cream">{text}</Link>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-4 text-[10px] font-bold tracking-[0.18em] text-caramel uppercase">Find us</p>
+              <p className="text-sm leading-6 text-cream/70">
+                {settings.address}
+                <br />
+                {settings.hours}
+              </p>
+              <a className="mt-3 inline-block text-sm text-caramel hover:text-cream" href={`mailto:${settings.email}`}>{settings.email}</a>
+              <a className="mt-1 block text-sm text-cream/70 hover:text-cream" href={`tel:${settings.phone}`}>{settings.phone}</a>
+            </div>
+          </div>
+          <div className="border-t border-cream/10 px-5 py-4 text-center text-[10px] text-cream/45">
+            © {currentYear} {settings.shopName}. Made for good company.
+          </div>
+        </footer>
+
+        {/* Always-visible bottom navigation bar on mobile */}
+        <nav
+          aria-label="Mobile navigation"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-coffee/10 bg-[#fffaf4]/95 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_-14px_rgba(36,20,15,0.28)] backdrop-blur-xl lg:hidden"
+        >
+          {mobileBottomLinks.map(({ label, to, Icon }) => {
+            const active = isCurrentLink(to, location)
+            return (
+              <Link
+                key={to}
+                to={to}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10px] font-bold transition-colors ${
+                  active ? 'bg-espresso text-cream shadow-sm' : 'text-coffee/70 hover:bg-beige hover:text-espresso'
+                }`}
+              >
+                <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
+                <span className="whitespace-nowrap">{label}</span>
+              </Link>
+            )
+          })}
+        </nav>
       </div>
-      <div className="border-t border-cream/10 px-5 py-5 text-center text-[10px] tracking-wide text-cream/45">© {currentYear} {settings.shopName} · Made with care, served with warmth.</div>
-    </footer>
-  </div>
+    </div>
+  )
 }

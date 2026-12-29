@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-coffee: #35453d;
-  --color-espresso: #17241f;
-  --color-caramel: #9f6048;
-  --color-cream: #f6f3ea;
-  --color-beige: #e3e8de;
-  --color-ink: #24362e;
+  --color-coffee: #5d4539;
+  --color-espresso: #3b2118;
+  --color-caramel: #b87545;
+  --color-cream: #f8f1e8;
+  --color-beige: #f2e3d2;
+  --color-ink: #24140f;
 
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 24px 65px -34px rgb(23 36 31 / 0.36);
+  --shadow-soft: 0 24px 65px -34px rgb(59 33 24 / 0.25);
 }
 
 html {
@@ -23,7 +23,7 @@ body {
   margin: 0;
   min-height: 100svh;
   background:
-    radial-gradient(ellipse at 12% 0%, rgb(227 232 222 / 0.56), transparent 36rem),
+    radial-gradient(ellipse at 12% 0%, rgb(242 227 210 / 0.7), transparent 36rem),
     var(--color-cream);
   color: var(--color-coffee);
   font-family: var(--font-sans);
@@ -80,8 +80,349 @@ h4 {
 }
 
 ::selection {
-  background: #c5a18e;
-  color: #17241f;
+  background: #dfb88f;
+  color: #24140f;
+}
+
+.coffee-title-gradient {
+  background: linear-gradient(105deg, #b87545 5%, #8c4e30 52%, #3b2118 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.coffee-hero-title-gradient {
+  background: linear-gradient(105deg, #f3c18e 5%, #d5915d 54%, #f5dfc5 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.coffee-bean-mascot-image {
+  filter: drop-shadow(0 16px 24px rgb(15 7 3 / 0.42));
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 65% 52% at 51% 51%, #000 50%, rgb(0 0 0 / 0.9) 71%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 52% at 51% 51%, #000 50%, rgb(0 0 0 / 0.9) 71%, transparent 100%);
+}
+
+.coffee-hero-steam {
+  animation: coffee-hero-steam-rise 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  filter: blur(5px);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.coffee-hero-steam-two {
+  animation-duration: 5.4s;
+  animation-delay: -1.6s;
+  filter: blur(6.5px);
+}
+
+.coffee-hero-steam-three {
+  animation-duration: 4.9s;
+  animation-delay: -3.1s;
+  filter: blur(4.5px);
+}
+
+.coffee-hero-steam-four {
+  animation-duration: 6.1s;
+  animation-delay: -2.2s;
+  filter: blur(8px);
+}
+
+@keyframes coffee-hero-steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scaleX(0.82) scaleY(0.85);
+  }
+  25% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.34;
+    transform: translate3d(-6px, -22px, 0) scaleX(1.08) scaleY(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -68px, 0) scaleX(1.28) scaleY(1.18);
+  }
+}
+
+.bean-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: character-blink 4.4s ease-in-out infinite;
+}
+
+.bean-wave-hand {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: bean-wave 1.9s ease-in-out infinite;
+}
+
+.bean-wave-hand-fast {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: bean-wave 0.42s ease-in-out infinite;
+}
+
+.bean-run-leg-a {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: bean-run-stride 0.34s ease-in-out infinite alternate;
+}
+
+.bean-run-leg-b {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: bean-run-stride 0.34s ease-in-out infinite alternate-reverse;
+}
+
+.bean-run-arm-a {
+  transform-box: fill-box;
+  transform-origin: 85% 20%;
+  animation: bean-arm-swing 0.34s ease-in-out infinite alternate-reverse;
+}
+
+.bean-run-arm-b {
+  transform-box: fill-box;
+  transform-origin: 15% 20%;
+  animation: bean-arm-swing 0.34s ease-in-out infinite alternate;
+}
+
+.bean-dance-body {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: bean-dance 1.3s ease-in-out infinite;
+}
+
+.bean-cheer-arm-l {
+  transform-box: fill-box;
+  transform-origin: 85% 75%;
+  animation: bean-cheer-left 2.4s ease-in-out infinite;
+}
+
+.bean-cheer-arm-r {
+  transform-box: fill-box;
+  transform-origin: 15% 75%;
+  animation: bean-cheer-right 2.4s ease-in-out infinite;
+}
+
+.bean-aroma-mote {
+  animation: bean-aroma-float 5.5s ease-in-out infinite;
+}
+
+@keyframes bean-wave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(24deg); }
+}
+
+@keyframes bean-run-stride {
+  from { transform: rotate(26deg) translateY(-1px); }
+  to { transform: rotate(-24deg) translateY(1px); }
+}
+
+@keyframes bean-arm-swing {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-22deg); }
+}
+
+@keyframes bean-dance {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  25% { transform: rotate(4deg) translateY(-4px); }
+  50% { transform: rotate(6deg) translateY(0); }
+  75% { transform: rotate(-4deg) translateY(-4px); }
+}
+
+@keyframes bean-cheer-left {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  72% { transform: rotate(28deg) translateY(-3px); }
+  84% { transform: rotate(16deg) translateY(-1px); }
+}
+
+@keyframes bean-cheer-right {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  72% { transform: rotate(-28deg) translateY(-3px); }
+  84% { transform: rotate(-16deg) translateY(-1px); }
+}
+
+@keyframes bean-aroma-float {
+  0%, 100% { opacity: 0.15; transform: translateY(4px) scale(0.9); }
+  50% { opacity: 0.55; transform: translateY(-14px) scale(1.1); }
+}
+
+.snack-wing-l {
+  transform-box: fill-box;
+  transform-origin: 90% 60%;
+  animation: snack-wing-flap-l 0.26s ease-in-out infinite alternate;
+}
+
+.snack-wing-r {
+  transform-box: fill-box;
+  transform-origin: 10% 60%;
+  animation: snack-wing-flap-r 0.26s ease-in-out infinite alternate;
+}
+
+.snack-leg-a {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: snack-leg-kick 0.55s ease-in-out infinite alternate;
+}
+
+.snack-leg-b {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: snack-leg-kick 0.55s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes snack-wing-flap-l {
+  from { transform: rotate(-22deg) scaleY(0.92); }
+  to { transform: rotate(24deg) scaleY(1.06); }
+}
+
+@keyframes snack-wing-flap-r {
+  from { transform: rotate(22deg) scaleY(0.92); }
+  to { transform: rotate(-24deg) scaleY(1.06); }
+}
+
+@keyframes snack-leg-kick {
+  from { transform: rotate(14deg); }
+  to { transform: rotate(-16deg); }
+}
+
+.blink-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: character-blink 5s infinite;
+}
+
+.coffee-pour-stream {
+  animation: coffee-stream-flow 1.3s linear infinite;
+}
+
+.coffee-steam {
+  animation: coffee-steam-rise 2.6s ease-in-out infinite;
+}
+
+.product-carousel-track {
+  scrollbar-width: none;
+}
+
+.product-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.coffee-splash-finale {
+  background: #6e4832;
+}
+
+.coffee-spill-cup {
+  transform-box: view-box;
+  transform-origin: 379px 305px;
+  animation: coffee-cup-tip 3.8s cubic-bezier(0.22, 0.65, 0.25, 1) forwards;
+}
+
+.coffee-spill-stream,
+.coffee-spill-highlight {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: coffee-spill-pour 2.8s ease-in 0.9s both;
+}
+
+.coffee-spill-puddle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coffee-spill-spread 2.5s cubic-bezier(0.16, 0.72, 0.2, 1) 1.25s both;
+}
+
+.coffee-spill-drops {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coffee-spill-drops 2.2s ease-out 1.45s both;
+}
+
+.coffee-spill-caption {
+  animation: coffee-spill-caption-in 0.7s ease-out 2.2s both;
+}
+
+.coffee-splash-static .coffee-spill-cup {
+  animation: none;
+  transform: rotate(48deg);
+}
+
+.coffee-splash-static .coffee-spill-stream,
+.coffee-splash-static .coffee-spill-highlight,
+.coffee-splash-static .coffee-spill-puddle,
+.coffee-splash-static .coffee-spill-drops,
+.coffee-splash-static .coffee-spill-caption {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes coffee-cup-tip {
+  0%, 18% { transform: rotate(0deg); }
+  45% { transform: rotate(-4deg); }
+  78%, 100% { transform: rotate(48deg); }
+}
+
+@keyframes coffee-spill-pour {
+  0% { opacity: 0; transform: scaleY(0.05); }
+  20% { opacity: 1; }
+  78% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0.92; transform: scaleY(0.92); }
+}
+
+@keyframes coffee-spill-spread {
+  0% { opacity: 0.4; transform: scaleX(0.08) scaleY(0.35); }
+  68% { opacity: 1; transform: scaleX(1.05) scaleY(0.82); }
+  100% { opacity: 1; transform: scaleX(1) scaleY(1); }
+}
+
+@keyframes coffee-spill-drops {
+  0% { opacity: 0; transform: translateY(-22px) scale(0.4); }
+  45% { opacity: 1; }
+  100% { opacity: 0.9; transform: translateY(10px) scale(1); }
+}
+
+@keyframes coffee-spill-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.character-limb {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: character-run .28s ease-in-out infinite alternate;
+}
+
+.character-limb-alt {
+  animation-delay: -.28s;
+}
+
+@media (max-width: 767px) {
+  .mobile-optional-character {
+    display: none;
+  }
+}
+
+@keyframes character-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+@keyframes coffee-stream-flow {
+  to { stroke-dashoffset: -46px; }
+}
+
+@keyframes coffee-steam-rise {
+  0%, 100% { opacity: 0.35; transform: translateY(2px); }
+  50% { opacity: 0.9; transform: translateY(-5px); }
+}
+
+@keyframes character-run {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-22deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,5 +441,28 @@ h4 {
 
   button:not(:disabled):active {
     transform: none;
+  }
+
+  .blink-eye,
+  .coffee-pour-stream,
+  .coffee-steam,
+  .coffee-hero-steam,
+  .bean-blink,
+  .bean-wave-hand,
+  .bean-wave-hand-fast,
+  .bean-run-leg-a,
+  .bean-run-leg-b,
+  .bean-run-arm-a,
+  .bean-run-arm-b,
+  .bean-dance-body,
+  .bean-cheer-arm-l,
+  .bean-cheer-arm-r,
+  .bean-aroma-mote,
+  .snack-wing-l,
+  .snack-wing-r,
+  .snack-leg-a,
+  .snack-leg-b,
+  .character-limb {
+    animation: none !important;
   }
 }
